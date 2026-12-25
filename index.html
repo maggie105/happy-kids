@@ -25,7 +25,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="home-view">
       <section class="welcome">
         <div>
           <p class="eyebrow">HELLO, LITTLE EXPLORER!</p>
@@ -37,49 +37,28 @@
 
       <section class="worlds" aria-label="遊戲世界">
         <button class="world-card vehicle-card" data-world="vehicles" type="button">
-          <span class="card-art art-vehicles" role="img" aria-label="車車世界插畫">
-            <span class="art-sun"></span><span class="art-cloud cloud-one"></span>
-            <span class="vehicle-scene">
-              <span class="road"></span>
-              <span class="truck truck-fire"><i></i><b></b></span>
-              <span class="truck truck-garbage"><i></i><b></b></span>
-              <span class="road-mark"></span>
-            </span>
-            <span class="art-sparkle">✦</span>
-          </span>
+          <span class="card-art"><img data-asset="home-vehicles" alt="牛牛開挖土機水彩插畫"></span>
           <span class="card-info"><span class="card-title">車車世界</span><span class="card-subtitle">認識車車・聽聽聲音・出任務</span><span class="card-arrow" aria-hidden="true">→</span></span>
           <span class="featured-tag">一起出發！</span>
         </button>
 
         <button class="world-card" data-world="animals" type="button">
-          <span class="card-art art-animals" role="img" aria-label="動物世界圖片素材預留區">
-            <span class="art-sun"></span><span class="animal-hill"></span>
-            <span class="animal-placeholder">🐮 🐑 🐥</span><span class="art-cloud cloud-two"></span>
-          </span>
+          <span class="card-art"><img data-asset="home-animals" alt="小象水彩插畫"></span>
           <span class="card-info"><span class="card-title">動物世界</span><span class="card-subtitle">動物叫聲・認識動物</span><span class="card-arrow" aria-hidden="true">→</span></span>
         </button>
 
         <button class="world-card" data-world="fruits" type="button">
-          <span class="card-art art-fruits" role="img" aria-label="水果世界圖片素材預留區">
-            <span class="fruit-leaf"></span><span class="fruit-placeholder">🍎 🍌 🍊</span>
-            <span class="fruit-shadow"></span>
-          </span>
+          <span class="card-art"><img data-asset="home-fruits" alt="蘋果水彩插畫"></span>
           <span class="card-info"><span class="card-title">水果世界</span><span class="card-subtitle">水果辨識・顏色・形狀</span><span class="card-arrow" aria-hidden="true">→</span></span>
         </button>
 
         <button class="world-card" data-world="puzzles" type="button">
-          <span class="card-art art-puzzles" role="img" aria-label="益智世界圖片素材預留區">
-            <span class="puzzle-piece piece-a">●</span><span class="puzzle-piece piece-b">★</span>
-            <span class="puzzle-piece piece-c">◆</span><span class="puzzle-piece piece-d">▲</span>
-          </span>
+          <span class="card-art"><img data-asset="home-puzzles" alt="積木水彩插畫"></span>
           <span class="card-info"><span class="card-title">益智世界</span><span class="card-subtitle">配對・拼圖・記憶</span><span class="card-arrow" aria-hidden="true">→</span></span>
         </button>
 
         <button class="world-card" data-world="sounds" type="button">
-          <span class="card-art art-sounds" role="img" aria-label="聲音世界圖片素材預留區">
-            <span class="music-note note-a">♪</span><span class="music-note note-b">♫</span>
-            <span class="toy-xylophone"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          </span>
+          <span class="card-art"><img data-asset="home-sounds" alt="小鼓水彩插畫"></span>
           <span class="card-info"><span class="card-title">聲音世界</span><span class="card-subtitle">樂器・生活聲音</span><span class="card-arrow" aria-hidden="true">→</span></span>
         </button>
       </section>
@@ -88,6 +67,24 @@
         <span class="tiny-star">✦</span>
         <span>每一次探索，都是一個小小的成就！</span>
       </section>
+    </main>
+
+
+    <main id="animal-view" hidden>
+      <section class="animal-head">
+        <button class="back-button" id="animal-back" type="button" aria-label="回到首頁">⬅</button>
+        <div>
+          <h1>動物世界</h1>
+          <p class="welcome-copy" id="animal-prompt">點一點動物，聽聽牠怎麼叫！</p>
+        </div>
+        <button class="speak-button" id="animal-repeat" type="button" aria-label="再說一次">🔊</button>
+      </section>
+      <div class="mode-row" role="group" aria-label="選擇玩法">
+        <button class="mode-button is-active" id="mode-explore" type="button">👆 點一點</button>
+        <button class="mode-button" id="mode-find" type="button">🔍 找一找</button>
+      </div>
+      <section class="animal-grid" id="animal-grid" aria-label="動物們"></section>
+      <div class="star-celebration" id="star-celebration" hidden aria-hidden="true">⭐</div>
     </main>
 
     <footer>Happy Kids <span>·</span> Play, learn & grow</footer>
@@ -113,6 +110,7 @@
     </form>
   </dialog>
 
+  <script src="js/assets.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
