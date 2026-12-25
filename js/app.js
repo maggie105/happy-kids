@@ -2,7 +2,7 @@ const STORAGE_KEY = "happy-kids-progress-v1";
 
 const worldInfo = {
   vehicles: { title: "車車世界", icon: "🚒", copy: "車車世界即將出發！下一階段會先加入認識車車與聲音探索。" },
-  animals: { title: "動物世界", icon: "🐮", copy: "動物世界正在準備中，之後可以認識動物、聽動物叫聲。" },
+  animals: { title: "動物世界", icon: "🐘", copy: "動物世界正在準備中，之後可以認識動物、聽動物叫聲。" },
   fruits: { title: "水果世界", icon: "🍎", copy: "水果世界正在準備中，之後可以認識水果、顏色和形狀。" },
   puzzles: { title: "益智世界", icon: "🧩", copy: "益智世界正在準備中，之後會有配對、拼圖和記憶遊戲。" },
   sounds: { title: "聲音世界", icon: "🎵", copy: "聲音世界正在準備中，之後可以探索樂器和生活中的聲音。" }
@@ -77,12 +77,12 @@ document.querySelectorAll("img[data-asset]").forEach((img) => {
 
 /* ---------- Animal World ---------- */
 const ANIMALS = [
-  { id: "cow",   name: "牛牛" },
-  { id: "sheep", name: "綿羊" },
-  { id: "chick", name: "小雞" },
-  { id: "pig",   name: "小豬" },
-  { id: "duck",  name: "鴨子" },
-  { id: "horse", name: "馬兒" }
+  { id: "elephant", name: "大象" },
+  { id: "cat",      name: "貓咪" },
+  { id: "dog",      name: "小狗" },
+  { id: "sheep",    name: "羊咩咩" },
+  { id: "monkey",   name: "猴子" },
+  { id: "lion",     name: "獅子" }
 ];
 
 const homeView = document.querySelector("#home-view");

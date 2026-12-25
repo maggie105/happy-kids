@@ -6,9 +6,9 @@
 ## 目前包含
 - 響應式首頁：支援桌面、平板與手機版面
 - 五個遊戲世界入口：車車、動物、水果、益智、聲音（手繪水彩風卡片圖）
-- 動物世界（可玩）：牛、羊、小雞、豬、鴨子、馬
+- 動物世界（可玩）：大象、貓咪、小狗、羊咩咩、猴子、獅子
   - 點一點：點動物會跳動，先播放該動物的真實叫聲錄音，再由語音唸出名字；六隻都認識得到一顆星星
-  - 找一找：語音問「哪一個是小雞？」，三選一，答對有星星慶祝，答錯只有溫柔提示，沒有失敗
+  - 找一找：語音問「哪一個是貓咪？」，三選一，答對有星星慶祝，答錯只有溫柔提示，沒有失敗
 - 家長區入口
 - 星星數量顯示與 LocalStorage 儲存機制
 - 尚未開發的世界會顯示「準備中」提示
@@ -28,11 +28,11 @@ window.HappyKids.addStars(1);
 目前資料存在使用者自己的瀏覽器 LocalStorage；清除瀏覽器網站資料時，星星紀錄也會被清除。
 
 ## 動物叫聲來源（真實錄音，剪輯並做音量平衡）
-- 牛牛：[Mudchute cow 1.ogg](https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg)，Secretlondon，CC BY-SA 3.0
-- 綿羊：[Sheep bleating.ogg](https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg)，earthcalling，公有領域
-- 小雞：[Baby Chick Hatching.webm](https://commons.wikimedia.org/wiki/File:Baby_Chick_Hatching.webm) 音訊片段，Two Drs Homestead，CC BY 3.0
-- 小豬：[Mudchute pig 1/2/3.ogg](https://commons.wikimedia.org/wiki/File:Mudchute_pig_1.ogg)（三聲連接），Secretlondon，CC BY-SA 3.0
-- 鴨子：[Mallard (Anas platyrhynchos) (W1CDR0001518 BD17).ogg](https://commons.wikimedia.org/wiki/File:Mallard_(Anas_platyrhynchos)_(W1CDR0001518_BD17).ogg)，British Library（錄音：Aubrey John Williams），CC BY-SA 4.0
-- 馬兒：[Wiehern.ogg](https://commons.wikimedia.org/wiki/File:Wiehern.ogg)，Hü，公有領域
+- 大象：[Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg)，தகவலுழவன்，CC0
+- 貓咪：[Meow.ogg](https://commons.wikimedia.org/wiki/File:Meow.ogg)，Dan Crosby，CC BY-SA 3.0
+- 小狗：[Barking of a dog.ogg](https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg)，Amada44，CC BY-SA 3.0
+- 羊咩咩：[Sheep bleating.ogg](https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg)，earthcalling，公有領域
+- 猴子：[Sound-of-stump-tailed-macaque-(macaca-arctoides).ogg](https://commons.wikimedia.org/wiki/File:Sound-of-stump-tailed-macaque-(macaca-arctoides).ogg)（短尾獼猴叫聲片段），Rushenb，CC BY-SA 4.0
+- 獅子：[Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg)，த*உழவன்，公有領域（音量特別調柔和）
 
 以上錄音經剪輯、音量平衡後以 MP3 形式使用；CC BY-SA 素材的改作版本依相同授權釋出。

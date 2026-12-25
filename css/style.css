@@ -105,11 +105,13 @@ dialog::backdrop { background:#23465b70;backdrop-filter:blur(4px); }
 .mode-row { display:flex; gap:14px; margin:18px 0; }
 .mode-button { flex:1; min-height:72px; border:3px solid #e7f0f4; border-radius:999px; background:#fff; color:var(--ink); font-size:22px; font-weight:800; cursor:pointer; box-shadow:var(--shadow); }
 .mode-button.is-active { border-color:#f2b84b; background:#fff6df; }
-.animal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.animal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:auto; align-items:start; gap:16px; }
 .animal-grid.find-mode { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.animal-card { position:relative; overflow:hidden; padding:0; border:3px solid #fff; border-radius:28px; background:#fdfbf2; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent; }
-.animal-card img { width:100%; aspect-ratio:1/1; object-fit:cover; object-position:center 40%; display:block; pointer-events:none; }
-.animal-name { display:block; padding:10px 6px 14px; font-size:clamp(18px,3.4vw,26px); font-weight:900; letter-spacing:2px; }
+/* Explicit column flow + intrinsic image height: prevents iOS Safari from
+   sizing grid rows shorter than card content (cards overlapping / clipped). */
+.animal-card { position:relative; display:flex; flex-direction:column; align-self:start; width:100%; min-width:0; height:auto; overflow:hidden; padding:0; border:3px solid #fff; border-radius:28px; background:#fdfbf2; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent; }
+.animal-card img { flex:0 0 auto; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:center; display:block; pointer-events:none; }
+.animal-name { flex:0 0 auto; display:block; padding:10px 6px 14px; font-size:clamp(18px,3.4vw,26px); font-weight:900; letter-spacing:2px; }
 .animal-card .visited-badge { position:absolute; top:10px; right:12px; font-size:30px; filter:drop-shadow(0 2px 3px #0003); }
 @keyframes animal-bounce { 0%{transform:scale(1)} 35%{transform:scale(1.07) rotate(-2deg)} 65%{transform:scale(1.04) rotate(2deg)} 100%{transform:scale(1)} }
 @keyframes animal-shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
