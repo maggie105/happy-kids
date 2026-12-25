@@ -147,7 +147,7 @@ dialog::backdrop { background:#23465b70;backdrop-filter:blur(4px); }
 .panel-actions { display:flex; gap:14px; margin:18px 0 8px; }
 .big-button { flex:1; min-height:68px; border:3px solid #f2b84b; border-radius:999px; background:#fff6df; color:var(--ink); font-size:20px; font-weight:800; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent; }
 .big-button:active { transform:scale(.96); }
-.choice-row { display:flex; gap:12px; justify-content:center; margin-bottom:16px; }
+.choice-row { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:16px; }
 .choice-button { width:92px; height:92px; padding:0; overflow:hidden; border:4px solid #fff; border-radius:22px; background:#fdfbf2; cursor:pointer; box-shadow:var(--shadow); -webkit-tap-highlight-color:transparent; }
 .choice-button img { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
 .choice-button.is-active { border-color:#f2b84b; transform:scale(1.06); }
@@ -174,7 +174,7 @@ dialog::backdrop { background:#23465b70;backdrop-filter:blur(4px); }
 /* Coloring */
 .coloring-stage { width:min(520px,100%); margin:0 auto; padding:10px; border-radius:26px; background:#fffdf6; box-shadow:var(--shadow); }
 .coloring-stage svg { display:block; width:100%; height:auto; }
-.color-region { fill:#ffffff; stroke:#5b4a3f; stroke-width:6; stroke-linejoin:round; stroke-linecap:round; cursor:pointer; transition:fill .2s ease; }
+.color-region { fill:#ffffff; stroke:#5b4a3f; stroke-width:6; stroke-linejoin:round; stroke-linecap:round; cursor:pointer; transition:fill .2s ease; pointer-events:all; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 .color-detail { fill:#5b4a3f; pointer-events:none; }
 .color-line { fill:none; stroke:#5b4a3f; stroke-width:6; stroke-linecap:round; pointer-events:none; }
 .palette { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px; }
@@ -194,3 +194,8 @@ dialog::backdrop { background:#23465b70;backdrop-filter:blur(4px); }
   .big-button { min-height:62px; font-size:18px; }
   .memory-grid { gap:10px; }
 }
+
+.floating-note { position:absolute; bottom:22%; z-index:3; font-size:44px; font-weight:900; color:#e8873a; text-shadow:0 2px 0 #fff; pointer-events:none; animation:note-float 1.35s ease-out forwards; }
+@keyframes note-float { 0%{opacity:0;transform:translateY(10px) scale(.6) rotate(-8deg)} 25%{opacity:1} 100%{opacity:0;transform:translateY(-130px) scale(1.25) rotate(10deg)} }
+.instrument-name.label-pulse { animation:label-pulse .65s ease; color:#d97706; }
+@keyframes label-pulse { 0%{transform:scale(1)} 40%{transform:scale(1.22)} 100%{transform:scale(1)} }

@@ -319,7 +319,7 @@ let currentActivity = null;
 
 const ACTIVITY_INFO = {
   jigsaw:      { title: "🧩 拼圖",     prompt: "點一塊拼圖，再點它要去的地方！" },
-  memory:      { title: "🃏 記憶翻牌", prompt: "翻開牌，找一樣的動物！" },
+  memory:      { title: "🃏 記憶翻牌", prompt: "翻開牌，找一樣的救援小狗！" },
   coloring:    { title: "🎨 著色",     prompt: "先選顏色，再點圖案塗上去！" },
   instruments: { title: "🎵 樂器",     prompt: "點一點樂器，聽聽好聽的聲音！" }
 };
@@ -373,11 +373,15 @@ function awardStar(text) {
 }
 
 /* ----- 1. Jigsaw ----- */
-const JIGSAW_PICTURES = [
-  { id: "elephant", name: "大象" },
-  { id: "cat", name: "貓咪" },
-  { id: "lion", name: "獅子" }
+const RESCUE_PUPPIES = [
+  { id: "fire", name: "消防小狗" },
+  { id: "police", name: "警察小狗" },
+  { id: "nurse", name: "醫護小狗" },
+  { id: "builder", name: "工程小狗" },
+  { id: "explorer", name: "探險小狗" },
+  { id: "pilot", name: "飛行小狗" }
 ];
+const JIGSAW_PICTURES = RESCUE_PUPPIES;
 const jigsawState = { started: false, picture: 0, cols: 2, rows: 2, placed: new Set(), selected: null, awarded: false };
 
 function jigsawSlice(el, index, cols, rows, src) {
@@ -396,7 +400,7 @@ function startJigsaw() {
     btn.className = "choice-button" + (i === jigsawState.picture ? " is-active" : "");
     btn.setAttribute("aria-label", "拼" + pic.name);
     const img = document.createElement("img");
-    img.src = window.HappyKidsAssets?.["animal-" + pic.id] || "";
+    img.src = window.HappyKidsAssets?.["puppy-" + pic.id] || "";
     img.alt = pic.name;
     btn.append(img);
     btn.addEventListener("click", () => { jigsawState.picture = i; startJigsaw(); speak("來拼" + pic.name + "！", puzzlePrompt); });
@@ -408,7 +412,7 @@ function startJigsaw() {
 function buildJigsaw() {
   const { cols, rows } = jigsawState;
   const pic = JIGSAW_PICTURES[jigsawState.picture];
-  const src = window.HappyKidsAssets?.["animal-" + pic.id] || "";
+  const src = window.HappyKidsAssets?.["puppy-" + pic.id] || "";
   jigsawState.placed = new Set();
   jigsawState.selected = null;
   jigsawState.awarded = false;
@@ -537,11 +541,7 @@ document.querySelector("#jigsaw-next").addEventListener("click", () => {
 });
 
 /* ----- 2. Memory flip cards ----- */
-const MEMORY_ANIMALS = [
-  { id: "elephant", name: "大象" },
-  { id: "cat", name: "貓咪" },
-  { id: "lion", name: "獅子" }
-];
+const MEMORY_PUPPIES = RESCUE_PUPPIES;
 const memoryState = { started: false, open: [], matched: 0, lock: false, awarded: false };
 
 function startMemory() {
@@ -550,43 +550,45 @@ function startMemory() {
   memoryState.matched = 0;
   memoryState.lock = false;
   memoryState.awarded = false;
-  const deck = shuffle([...MEMORY_ANIMALS, ...MEMORY_ANIMALS]);
+  const chosen = shuffle(MEMORY_PUPPIES).slice(0, 3);
+  memoryState.pairCount = chosen.length;
+  const deck = shuffle([...chosen, ...chosen]);
   const grid = document.querySelector("#memory-grid");
-  grid.replaceChildren(...deck.map((animal) => {
+  grid.replaceChildren(...deck.map((puppy) => {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "memory-card";
-    card.dataset.animal = animal.id;
+    card.dataset.puppy = puppy.id;
     card.setAttribute("aria-label", "翻牌");
     const back = document.createElement("span");
     back.className = "memory-back";
     back.textContent = "⭐";
     const face = document.createElement("img");
     face.className = "memory-face";
-    face.src = window.HappyKidsAssets?.["animal-" + animal.id] || "";
-    face.alt = animal.name;
+    face.src = window.HappyKidsAssets?.["puppy-" + puppy.id] || "";
+    face.alt = puppy.name;
     card.append(back, face);
-    card.addEventListener("click", () => flipMemoryCard(card, animal));
+    card.addEventListener("click", () => flipMemoryCard(card, puppy));
     return card;
   }));
 }
 
-function flipMemoryCard(card, animal) {
+function flipMemoryCard(card, puppy) {
   if (memoryState.lock || card.classList.contains("is-open") || card.classList.contains("is-matched")) return;
   card.classList.add("is-open");
-  memoryState.open.push({ card, animal });
+  memoryState.open.push({ card, puppy });
   if (memoryState.open.length < 2) return;
   const [a, b] = memoryState.open;
   memoryState.open = [];
-  if (a.animal.id === b.animal.id) {
+  if (a.puppy.id === b.puppy.id) {
     a.card.classList.add("is-matched");
     b.card.classList.add("is-matched");
     memoryState.matched += 1;
-    if (memoryState.matched === MEMORY_ANIMALS.length && !memoryState.awarded) {
+    if (memoryState.matched === memoryState.pairCount && !memoryState.awarded) {
       memoryState.awarded = true;
       awardStar("全部找到了，你好棒！得到一顆星星！");
     } else {
-      speak("找到了！這是" + animal.name + "！", puzzlePrompt);
+      speak("找到了！這是" + puppy.name + "！", puzzlePrompt);
     }
   } else {
     memoryState.lock = true;
@@ -601,7 +603,7 @@ function flipMemoryCard(card, animal) {
 
 document.querySelector("#memory-restart").addEventListener("click", () => {
   startMemory();
-  speak("重新洗牌，翻開牌找一樣的動物！", puzzlePrompt);
+  speak("重新洗牌，翻開牌找一樣的救援小狗！", puzzlePrompt);
 });
 
 /* ----- 3. Coloring ----- */
@@ -613,30 +615,38 @@ const PALETTE = [
 ];
 const COLORING_PAGES = [
   {
-    name: "大象",
-    svg: `<svg viewBox="0 0 400 400" role="img" aria-label="大象著色圖">
-      <path class="color-region" d="M70 250 Q40 300 75 335 Q105 360 140 340 L150 270 Z"/>
-      <ellipse class="color-region" cx="205" cy="225" rx="125" ry="105"/>
-      <circle class="color-region" cx="300" cy="180" r="78"/>
-      <ellipse class="color-region" cx="268" cy="190" rx="42" ry="58"/>
-      <path class="color-region" d="M355 210 Q395 260 365 320 Q345 355 315 340 Q340 300 325 245 Z"/>
-      <rect class="color-region" x="130" y="305" width="42" height="62" rx="16"/>
-      <rect class="color-region" x="235" y="305" width="42" height="62" rx="16"/>
-      <circle class="color-detail" cx="318" cy="168" r="9"/>
+    name: "消防小狗",
+    svg: `<svg viewBox="0 0 400 400" role="img" aria-label="消防小狗著色圖">
+      <ellipse class="color-region" cx="92" cy="205" rx="42" ry="78" transform="rotate(14 92 205)"/>
+      <ellipse class="color-region" cx="308" cy="205" rx="42" ry="78" transform="rotate(-14 308 205)"/>
+      <ellipse class="color-region" cx="200" cy="335" rx="98" ry="58"/>
+      <circle class="color-region" cx="200" cy="205" r="98"/>
+      <path class="color-region" d="M105 168 Q112 72 200 66 Q288 72 295 168 Z"/>
+      <rect class="color-region" x="82" y="158" width="236" height="34" rx="17"/>
+      <circle class="color-region" cx="200" cy="112" r="27"/>
+      <ellipse class="color-region" cx="200" cy="248" rx="48" ry="36"/>
+      <circle class="color-detail" cx="162" cy="205" r="10"/>
+      <circle class="color-detail" cx="238" cy="205" r="10"/>
+      <ellipse class="color-detail" cx="200" cy="238" rx="17" ry="12"/>
+      <path class="color-line" d="M178 266 Q200 282 222 266"/>
     </svg>`
   },
   {
-    name: "貓咪",
-    svg: `<svg viewBox="0 0 400 400" role="img" aria-label="貓咪著色圖">
-      <path class="color-region" d="M300 300 Q370 290 360 215 Q355 175 325 180 Q345 240 295 262 Z"/>
-      <ellipse class="color-region" cx="200" cy="300" rx="92" ry="72"/>
-      <path class="color-region" d="M118 128 L100 52 L172 92 Z"/>
-      <path class="color-region" d="M282 128 L300 52 L228 92 Z"/>
-      <circle class="color-region" cx="200" cy="168" r="92"/>
-      <ellipse class="color-region" cx="200" cy="322" rx="46" ry="40"/>
-      <circle class="color-detail" cx="168" cy="158" r="9"/>
-      <circle class="color-detail" cx="232" cy="158" r="9"/>
-      <path class="color-line" d="M188 192 Q200 202 212 192"/>
+    name: "醫護小狗",
+    svg: `<svg viewBox="0 0 400 400" role="img" aria-label="醫護小狗著色圖">
+      <ellipse class="color-region" cx="92" cy="205" rx="42" ry="78" transform="rotate(14 92 205)"/>
+      <ellipse class="color-region" cx="308" cy="205" rx="42" ry="78" transform="rotate(-14 308 205)"/>
+      <ellipse class="color-region" cx="178" cy="335" rx="92" ry="58"/>
+      <circle class="color-region" cx="200" cy="205" r="98"/>
+      <path class="color-region" d="M128 128 L142 62 Q200 40 258 62 L272 128 Q200 104 128 128 Z"/>
+      <path class="color-region" d="M188 66 h24 v18 h18 v24 h-18 v18 h-24 v-18 h-18 v-24 h18 Z"/>
+      <ellipse class="color-region" cx="200" cy="248" rx="48" ry="36"/>
+      <rect class="color-region" x="278" y="300" width="92" height="72" rx="18"/>
+      <path class="color-region" d="M312 318 h24 v14 h14 v24 h-14 v14 h-24 v-14 h-14 v-24 h14 Z"/>
+      <circle class="color-detail" cx="162" cy="205" r="10"/>
+      <circle class="color-detail" cx="238" cy="205" r="10"/>
+      <ellipse class="color-detail" cx="200" cy="238" rx="17" ry="12"/>
+      <path class="color-line" d="M178 266 Q200 282 222 266"/>
     </svg>`
   },
   {
@@ -682,6 +692,7 @@ function renderColoringPage() {
   stage.innerHTML = page.svg;
   stage.querySelectorAll(".color-region").forEach((region) => {
     region.addEventListener("click", () => {
+      region.style.fill = coloringState.color.value;
       region.setAttribute("fill", coloringState.color.value);
       region.dataset.filled = "1";
       const regions = stage.querySelectorAll(".color-region");
@@ -714,18 +725,20 @@ const INSTRUMENTS = [
 const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
 const instrumentState = { started: false, ctx: null, step: { xylophone: 0, piano: 0, bell: 0 }, played: new Set(), awarded: false };
 
-function audioContext() {
+async function audioContext() {
   if (!instrumentState.ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     instrumentState.ctx = new AC();
   }
-  if (instrumentState.ctx.state === "suspended") instrumentState.ctx.resume();
+  if (instrumentState.ctx.state !== "running") {
+    try { await instrumentState.ctx.resume(); } catch { /* visual feedback still shows */ }
+  }
   return instrumentState.ctx;
 }
 
-function tone(freq, { type = "sine", gain = 0.16, decay = 0.8, harmonics = [] } = {}) {
-  const ctx = audioContext();
+async function tone(freq, { type = "sine", gain = 0.28, decay = 0.8, harmonics = [] } = {}) {
+  const ctx = await audioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
   const master = ctx.createGain();
@@ -749,8 +762,8 @@ function tone(freq, { type = "sine", gain = 0.16, decay = 0.8, harmonics = [] } 
   }
 }
 
-function drumHit() {
-  const ctx = audioContext();
+async function drumHit() {
+  const ctx = await audioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
@@ -758,7 +771,7 @@ function drumHit() {
   osc.type = "sine";
   osc.frequency.setValueAtTime(185, now);
   osc.frequency.exponentialRampToValueAtTime(68, now + 0.28);
-  gain.gain.setValueAtTime(0.32, now);
+  gain.gain.setValueAtTime(0.45, now);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
   osc.connect(gain); gain.connect(ctx.destination);
   osc.start(now); osc.stop(now + 0.42);
@@ -770,22 +783,34 @@ function drumHit() {
   noise.buffer = buffer;
   const filter = ctx.createBiquadFilter();
   filter.type = "lowpass"; filter.frequency.value = 1400;
-  const ng = ctx.createGain(); ng.gain.value = 0.10;
+  const ng = ctx.createGain(); ng.gain.value = 0.14;
   noise.connect(filter); filter.connect(ng); ng.connect(ctx.destination);
   noise.start(now);
 }
 
-function playInstrument(id) {
-  if (id === "drum") { drumHit(); return; }
+async function playInstrument(id) {
+  if (id === "drum") { await drumHit(); return; }
   const step = instrumentState.step[id]++;
   if (id === "xylophone") {
-    tone(PENTATONIC[step % PENTATONIC.length], { type: "triangle", gain: 0.20, decay: 0.75, harmonics: [[4, 0.12]] });
+    await tone(PENTATONIC[step % PENTATONIC.length], { type: "triangle", gain: 0.30, decay: 0.75, harmonics: [[4, 0.12]] });
   } else if (id === "piano") {
-    tone(PENTATONIC[step % PENTATONIC.length] / 2, { type: "triangle", gain: 0.22, decay: 1.25, harmonics: [[2, 0.35], [3, 0.12]] });
+    await tone(PENTATONIC[step % PENTATONIC.length] / 2, { type: "triangle", gain: 0.32, decay: 1.25, harmonics: [[2, 0.35], [3, 0.12]] });
   } else if (id === "bell") {
     const base = step % 2 === 0 ? 1567.98 : 2093.0;
-    tone(base, { type: "sine", gain: 0.13, decay: 1.5, harmonics: [[2.76, 0.25], [5.4, 0.06]] });
+    await tone(base, { type: "sine", gain: 0.22, decay: 1.5, harmonics: [[2.76, 0.25], [5.4, 0.06]] });
   }
+}
+
+function floatNotes(btn) {
+  ["♪", "♫", "♪"].forEach((note, i) => {
+    const el = document.createElement("span");
+    el.className = "floating-note";
+    el.textContent = note;
+    el.style.left = (28 + i * 22) + "%";
+    el.style.animationDelay = (i * 0.12) + "s";
+    btn.append(el);
+    setTimeout(() => el.remove(), 1500);
+  });
 }
 
 function startInstruments() {
@@ -803,17 +828,17 @@ function startInstruments() {
     label.className = "instrument-name";
     label.textContent = inst.name;
     btn.append(img, label);
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       btn.classList.remove("bouncing"); void btn.offsetWidth; btn.classList.add("bouncing");
-      playInstrument(inst.id);
+      label.classList.remove("label-pulse"); void label.offsetWidth; label.classList.add("label-pulse");
+      floatNotes(btn);
+      try { window.speechSynthesis?.cancel(); } catch {}
       puzzlePrompt.textContent = inst.name + "，好好聽！";
-      const firstTime = !instrumentState.played.has(inst.id);
+      await playInstrument(inst.id);
       instrumentState.played.add(inst.id);
       if (instrumentState.played.size === INSTRUMENTS.length && !instrumentState.awarded) {
         instrumentState.awarded = true;
-        setTimeout(() => awardStar("你玩了全部的樂器，得到一顆星星！"), 650);
-      } else if (firstTime) {
-        setTimeout(() => speak(inst.name + "！", puzzlePrompt), 450);
+        setTimeout(() => awardStar("你玩了全部的樂器，得到一顆星星！"), 900);
       }
     });
     return btn;
