@@ -125,3 +125,11 @@ dialog::backdrop { background:#23465b70;backdrop-filter:blur(4px); }
   .mode-button { min-height:64px; font-size:19px; }
   .animal-card { border-radius:22px; }
 }
+
+.sound-credits {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8a7f72;
+  text-align: left;
+}

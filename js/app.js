@@ -77,12 +77,12 @@ document.querySelectorAll("img[data-asset]").forEach((img) => {
 
 /* ---------- Animal World ---------- */
 const ANIMALS = [
-  { id: "cow",   name: "牛牛", sound: "哞",     say: "牛牛，哞～哞～" },
-  { id: "sheep", name: "綿羊", sound: "咩",     say: "綿羊，咩～咩～" },
-  { id: "chick", name: "小雞", sound: "嘰嘰",   say: "小雞，嘰嘰嘰！" },
-  { id: "pig",   name: "小豬", sound: "呼嚕",   say: "小豬，呼嚕呼嚕！" },
-  { id: "duck",  name: "鴨子", sound: "呱呱",   say: "鴨子，呱呱呱！" },
-  { id: "horse", name: "馬兒", sound: "嘶",     say: "馬兒，嘶～" }
+  { id: "cow",   name: "牛牛" },
+  { id: "sheep", name: "綿羊" },
+  { id: "chick", name: "小雞" },
+  { id: "pig",   name: "小豬" },
+  { id: "duck",  name: "鴨子" },
+  { id: "horse", name: "馬兒" }
 ];
 
 const homeView = document.querySelector("#home-view");
@@ -95,9 +95,22 @@ let exploreStarAwarded = false;
 let findTarget = null;
 let findCorrectCount = 0;
 let lastSpoken = "";
+let lastAction = null; // { type: "speak", text } | { type: "animal", animal, afterText }
+let currentAudio = null;
+let soundToken = 0;
+
+function stopAnimalSound() {
+  soundToken += 1;
+  if (currentAudio) {
+    try { currentAudio.pause(); currentAudio.removeAttribute("src"); currentAudio.load(); } catch {}
+    currentAudio = null;
+  }
+}
 
 function speak(text) {
+  stopAnimalSound();
   lastSpoken = text;
+  lastAction = { type: "speak", text };
   animalPrompt.textContent = text;
   try {
     if (!("speechSynthesis" in window)) return;
@@ -111,6 +124,42 @@ function speak(text) {
     if (voice) utter.voice = voice;
     window.speechSynthesis.speak(utter);
   } catch { /* visual prompt still shows for parents */ }
+}
+
+/* Play the animal's REAL recording first, then gently say its name.
+   Falls back to speech only if the recording cannot play. */
+function playAnimalSound(animal, afterText, onDone) {
+  stopAnimalSound();
+  try { window.speechSynthesis?.cancel(); } catch {}
+  const token = soundToken;
+  lastAction = { type: "animal", animal, afterText, onDone };
+  animalPrompt.textContent = animal.name + "！";
+  const src = window.HappyKidsSounds?.[animal.id];
+  let finished = false;
+  const finish = () => {
+    if (finished || token !== soundToken) return;
+    finished = true;
+    currentAudio = null;
+    if (afterText) {
+      speak(afterText);
+      // speak() records a speak-action; restore animal action so 🔊 replays the sound
+      lastAction = { type: "animal", animal, afterText, onDone };
+    }
+    if (onDone) onDone();
+  };
+  if (!src) { finish(); return; }
+  try {
+    const audio = new Audio(src);
+    audio.preload = "auto";
+    currentAudio = audio;
+    audio.addEventListener("ended", finish);
+    audio.addEventListener("error", finish);
+    const played = audio.play();
+    if (played && played.catch) played.catch(finish);
+    setTimeout(finish, 4500); // safety net if "ended" never fires
+  } catch {
+    finish();
+  }
 }
 
 function celebrateStar() {
@@ -173,7 +222,6 @@ function onAnimalTap(animal, btn) {
   void btn.offsetWidth;
   if (animalMode === "explore") {
     btn.classList.add("bouncing");
-    speak(animal.say);
     visitedAnimals.add(animal.id);
     if (!btn.querySelector(".visited-badge")) {
       const badge = document.createElement("span");
@@ -183,11 +231,12 @@ function onAnimalTap(animal, btn) {
     }
     if (visitedAnimals.size === ANIMALS.length && !exploreStarAwarded) {
       exploreStarAwarded = true;
-      setTimeout(() => {
+      playAnimalSound(animal, "哇！你認識全部的動物了，得到一顆星星！", () => {
         window.HappyKids.addStars(1);
         celebrateStar();
-        speak("哇！你認識全部的動物了，得到一顆星星！");
-      }, 900);
+      });
+    } else {
+      playAnimalSound(animal, animal.name + "！");
     }
     return;
   }
@@ -197,8 +246,9 @@ function onAnimalTap(animal, btn) {
     findCorrectCount += 1;
     celebrateStar();
     if (findCorrectCount % 3 === 0) window.HappyKids.addStars(1);
-    speak("答對了！" + animal.say);
-    setTimeout(nextFindRound, 1800);
+    playAnimalSound(animal, "答對了！這是" + animal.name + "！", () => {
+      setTimeout(() => { if (animalMode === "find") nextFindRound(); }, 2300);
+    });
   } else {
     btn.classList.add("shaking");
     speak("再找找看喔，哪一個是" + findTarget.name + "？");
@@ -225,13 +275,18 @@ function openAnimalWorld() {
 }
 
 document.querySelector("#animal-back").addEventListener("click", () => {
+  stopAnimalSound();
   try { window.speechSynthesis?.cancel(); } catch {}
   animalView.hidden = true;
   homeView.hidden = false;
   window.scrollTo({ top: 0 });
 });
 document.querySelector("#animal-repeat").addEventListener("click", () => {
-  if (lastSpoken) speak(lastSpoken);
+  if (lastAction?.type === "animal") {
+    playAnimalSound(lastAction.animal, lastAction.afterText);
+  } else if (lastSpoken) {
+    speak(lastSpoken);
+  }
 });
 document.querySelector("#mode-explore").addEventListener("click", () => setAnimalMode("explore"));
 document.querySelector("#mode-find").addEventListener("click", () => setAnimalMode("find"));
