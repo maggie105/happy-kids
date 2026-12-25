@@ -38,8 +38,7 @@
       <section class="worlds" aria-label="遊戲世界">
         <button class="world-card vehicle-card" data-world="vehicles" type="button">
           <span class="card-art"><img data-asset="home-vehicles" alt="牛牛開挖土機水彩插畫"></span>
-          <span class="card-info"><span class="card-title">車車世界</span><span class="card-subtitle">認識車車・聽聽聲音・出任務</span><span class="card-arrow" aria-hidden="true">→</span></span>
-          <span class="featured-tag">一起出發！</span>
+          <span class="card-info"><span class="card-title">車車世界</span><span class="card-subtitle">認識車車・出任務（準備中）</span><span class="card-arrow" aria-hidden="true">→</span></span>
         </button>
 
         <button class="world-card" data-world="animals" type="button">
@@ -54,7 +53,7 @@
 
         <button class="world-card" data-world="puzzles" type="button">
           <span class="card-art"><img data-asset="home-puzzles" alt="積木水彩插畫"></span>
-          <span class="card-info"><span class="card-title">益智世界</span><span class="card-subtitle">配對・拼圖・記憶</span><span class="card-arrow" aria-hidden="true">→</span></span>
+          <span class="card-info"><span class="card-title">益智世界</span><span class="card-subtitle">拼圖・翻牌・著色・樂器</span><span class="card-arrow" aria-hidden="true">→</span></span>
         </button>
 
         <button class="world-card" data-world="sounds" type="button">
@@ -84,8 +83,69 @@
         <button class="mode-button" id="mode-find" type="button">🔍 找一找</button>
       </div>
       <section class="animal-grid" id="animal-grid" aria-label="動物們"></section>
-      <div class="star-celebration" id="star-celebration" hidden aria-hidden="true">⭐</div>
     </main>
+
+
+    <main id="puzzle-view" hidden>
+      <section class="animal-head puzzle-head">
+        <button class="back-button" id="puzzle-back" type="button" aria-label="回到上一頁">⬅</button>
+        <div>
+          <h1 id="puzzle-title">益智世界</h1>
+          <p class="welcome-copy" id="puzzle-prompt">今天想玩哪一個呢？</p>
+        </div>
+        <button class="speak-button" id="puzzle-repeat" type="button" aria-label="再說一次">🔊</button>
+      </section>
+
+      <section class="activity-grid" id="puzzle-hub" aria-label="益智活動">
+        <button class="activity-card" data-activity="jigsaw" type="button">
+          <span class="activity-art"><img data-asset="animal-elephant" alt="大象水彩插畫"></span>
+          <span class="activity-name">🧩 拼圖</span>
+        </button>
+        <button class="activity-card" data-activity="memory" type="button">
+          <span class="activity-art"><img data-asset="animal-cat" alt="貓咪水彩插畫"></span>
+          <span class="activity-name">🃏 記憶翻牌</span>
+        </button>
+        <button class="activity-card" data-activity="coloring" type="button">
+          <span class="activity-art activity-emoji" aria-hidden="true">🎨</span>
+          <span class="activity-name">著色</span>
+        </button>
+        <button class="activity-card" data-activity="instruments" type="button">
+          <span class="activity-art"><img data-asset="instrument-xylophone" alt="木琴水彩插畫"></span>
+          <span class="activity-name">🎵 樂器</span>
+        </button>
+      </section>
+
+      <section class="activity-panel" id="panel-jigsaw" hidden aria-label="拼圖">
+        <div class="choice-row" id="jigsaw-choices" role="group" aria-label="選一張圖"></div>
+        <div class="jigsaw-board" id="jigsaw-board" aria-label="拼圖區"></div>
+        <div class="jigsaw-tray" id="jigsaw-tray" aria-label="拼圖碎片"></div>
+        <div class="panel-actions">
+          <button class="big-button" id="jigsaw-size" type="button">變成 6 塊</button>
+          <button class="big-button" id="jigsaw-next" type="button">換一張 🔀</button>
+        </div>
+      </section>
+
+      <section class="activity-panel" id="panel-memory" hidden aria-label="記憶翻牌">
+        <div class="memory-grid" id="memory-grid"></div>
+        <div class="panel-actions">
+          <button class="big-button" id="memory-restart" type="button">再玩一次 🔀</button>
+        </div>
+      </section>
+
+      <section class="activity-panel" id="panel-coloring" hidden aria-label="著色">
+        <div class="coloring-stage" id="coloring-stage"></div>
+        <div class="palette" id="palette" role="group" aria-label="選顏色"></div>
+        <div class="panel-actions">
+          <button class="big-button" id="coloring-clear" type="button">清除重來</button>
+          <button class="big-button" id="coloring-next" type="button">換一張 🔀</button>
+        </div>
+      </section>
+
+      <section class="activity-panel" id="panel-instruments" hidden aria-label="樂器">
+        <div class="instrument-grid" id="instrument-grid"></div>
+      </section>
+    </main>
+    <div class="star-celebration" id="star-celebration" hidden aria-hidden="true">⭐</div>
 
     <footer>Happy Kids <span>·</span> Play, learn & grow</footer>
   </div>
