@@ -28,11 +28,11 @@ window.HappyKids.addStars(1);
 目前資料存在使用者自己的瀏覽器 LocalStorage；清除瀏覽器網站資料時，星星紀錄也會被清除。
 
 ## 動物叫聲來源（真實錄音，剪輯並做音量平衡）
-- 大象：[Elephant voice - trumpeting.ogg](https://commons.wikimedia.org/wiki/File:Elephant_voice_-_trumpeting.ogg)，தகவலுழவன்，CC0
+- 大象：[Elephant Trumpets Growls.flac](https://freesound.org/people/D.jones/sounds/527845/)（完整號角聲，連吹兩聲），D.jones，CC0
 - 貓咪：[Meow.ogg](https://commons.wikimedia.org/wiki/File:Meow.ogg)，Dan Crosby，CC BY-SA 3.0
 - 小狗：[Barking of a dog.ogg](https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg)，Amada44，CC BY-SA 3.0
 - 羊咩咩：[Sheep bleating.ogg](https://commons.wikimedia.org/wiki/File:Sheep_bleating.ogg)，earthcalling，公有領域
-- 猴子：[Sound-of-stump-tailed-macaque-(macaca-arctoides).ogg](https://commons.wikimedia.org/wiki/File:Sound-of-stump-tailed-macaque-(macaca-arctoides).ogg)（短尾獼猴叫聲片段），Rushenb，CC BY-SA 4.0
-- 獅子：[Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg)，த*உழவன்，公有領域（音量特別調柔和）
+- 猴子：[Primates - Geoffroy's Spider Monkey, Take 2](https://freesound.org/people/TheKingOfGeeks360/sounds/843477/)（蜘蛛猴連續啾叫），TheKingOfGeeks360，CC0
+- 獅子：[Lion loud.mp3](https://freesound.org/people/Bidone/sounds/69570/)（連續兩聲吼叫，音量調柔和），Bidone，CC0
 
 以上錄音經剪輯、音量平衡後以 MP3 形式使用；CC BY-SA 素材的改作版本依相同授權釋出。
