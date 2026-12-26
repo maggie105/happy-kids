@@ -48,7 +48,7 @@
 
         <button class="world-card" data-world="fruits" type="button">
           <span class="card-art"><img data-asset="home-fruits" alt="蘋果水彩插畫"></span>
-          <span class="card-info"><span class="card-title">水果世界</span><span class="card-subtitle">水果辨識・顏色・形狀</span><span class="card-arrow" aria-hidden="true">→</span></span>
+          <span class="card-info"><span class="card-title">水果世界</span><span class="card-subtitle">點一點水果・水果攤找一找</span><span class="card-arrow" aria-hidden="true">→</span></span>
         </button>
 
         <button class="world-card" data-world="puzzles" type="button">
@@ -145,6 +145,27 @@
         <div class="instrument-grid" id="instrument-grid"></div>
       </section>
     </main>
+    <main id="fruit-view" hidden>
+      <section class="animal-head fruit-head">
+        <button class="back-button" id="fruit-back" type="button" aria-label="回到首頁">⬅</button>
+        <div>
+          <h1>水果世界</h1>
+          <p class="welcome-copy" id="fruit-prompt">點一點水果，認識它們！</p>
+        </div>
+        <button class="speak-button" id="fruit-repeat" type="button" aria-label="再說一次">🔊</button>
+      </section>
+      <div class="mode-row" role="group" aria-label="選擇玩法">
+        <button class="mode-button is-active" id="fruit-mode-explore" type="button">👆 點一點</button>
+        <button class="mode-button" id="fruit-mode-find" type="button">🔍 水果攤找一找</button>
+      </div>
+      <section class="animal-grid fruit-grid" id="fruit-grid" aria-label="水果們"></section>
+      <section class="stall-wrap" id="fruit-stall-wrap" hidden aria-label="小狗水果攤">
+        <div class="stall-scene" id="stall-scene">
+          <img data-asset="fruit-stall" alt="小狗水果攤水彩插畫">
+        </div>
+      </section>
+    </main>
+
     <div class="star-celebration" id="star-celebration" hidden aria-hidden="true">⭐</div>
 
     <footer>Happy Kids <span>·</span> Play, learn & grow</footer>

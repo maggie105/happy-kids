@@ -199,3 +199,14 @@ dialog::backdrop { background:#23465b70;backdrop-filter:blur(4px); }
 @keyframes note-float { 0%{opacity:0;transform:translateY(10px) scale(.6) rotate(-8deg)} 25%{opacity:1} 100%{opacity:0;transform:translateY(-130px) scale(1.25) rotate(10deg)} }
 .instrument-name.label-pulse { animation:label-pulse .65s ease; color:#d97706; }
 @keyframes label-pulse { 0%{transform:scale(1)} 40%{transform:scale(1.22)} 100%{transform:scale(1)} }
+
+/* ---------- Fruit World ---------- */
+.fruit-head { background:linear-gradient(110deg,#ffe9e4,#fdfbf2 65%,#e4f6e4); }
+.fruit-card .visited-badge { position:absolute; top:10px; right:12px; font-size:30px; filter:drop-shadow(0 2px 3px #0003); }
+.stall-wrap { width:min(620px,100%); margin:0 auto; }
+.stall-scene { position:relative; border:4px solid #fff; border-radius:28px; overflow:hidden; box-shadow:var(--shadow); background:#fdfbf2; }
+.stall-scene > img { display:block; width:100%; height:auto; pointer-events:none; }
+.stall-hotspot { position:absolute; border:0; background:transparent; border-radius:24px; cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.stall-hotspot.is-found { border:5px solid #f2b84b; background:rgba(255,214,90,.22); box-shadow:0 0 0 4px #fff8, 0 0 24px #f2b84baa; animation:hint-pulse .8s ease 2; }
+.stall-hotspot.shaking { animation:animal-shake .45s ease; }
+@media (max-width:640px) { .stall-scene { border-radius:22px; } }

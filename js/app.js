@@ -34,6 +34,7 @@ document.querySelectorAll("[data-world]").forEach((card) => {
   card.addEventListener("click", () => {
     if (card.dataset.world === "animals") { openWorld(animalWorld); return; }
     if (card.dataset.world === "puzzles") { openPuzzleWorld(); return; }
+    if (card.dataset.world === "fruits") { openFruitWorld(); return; }
     const world = worldInfo[card.dataset.world];
     document.querySelector("#coming-icon").textContent = world.icon;
     document.querySelector("#coming-title").textContent = world.title;
@@ -844,3 +845,156 @@ function startInstruments() {
     return btn;
   }));
 }
+
+/* ---------- Fruit World （水果世界）: tap fruits / find at the stall ---------- */
+const FRUITS = [
+  { id: "apple", name: "蘋果", color: "紅色" },
+  { id: "banana", name: "香蕉", color: "黃色" },
+  { id: "orange", name: "橘子", color: "橘色" },
+  { id: "grapes", name: "葡萄", color: "紫色" },
+  { id: "strawberry", name: "草莓", color: "紅色" },
+  { id: "watermelon", name: "西瓜", color: "綠色" }
+];
+/* Hotspots as % of the stall scene image (verified against an overlay render).
+   Banana appears twice in the scene; both bunches count. */
+const STALL_SPOTS = [
+  { id: "apple",      left: 2,    top: 48.8, width: 20,   height: 23.2 },
+  { id: "banana",     left: 20,   top: 47.2, width: 18.5, height: 18.4 },
+  { id: "orange",     left: 32.5, top: 45.6, width: 25,   height: 19.2 },
+  { id: "banana",     left: 6,    top: 68,   width: 25.5, height: 19.2 },
+  { id: "strawberry", left: 29.5, top: 63.2, width: 21,   height: 17.6 },
+  { id: "grapes",     left: 49.5, top: 58.4, width: 17,   height: 17.6 },
+  { id: "watermelon", left: 57.5, top: 69.6, width: 25,   height: 20.8 }
+];
+const fruitView = document.querySelector("#fruit-view");
+const fruitPrompt = document.querySelector("#fruit-prompt");
+const fruitGrid = document.querySelector("#fruit-grid");
+const stallWrap = document.querySelector("#fruit-stall-wrap");
+const fruitState = { mode: "explore", visited: new Set(), exploreAwarded: false,
+                     target: null, foundCount: 0, lock: false, queue: [] };
+
+function openFruitWorld() {
+  homeView.hidden = true;
+  fruitView.hidden = false;
+  window.scrollTo({ top: 0 });
+  setFruitMode("explore");
+}
+
+function setFruitMode(mode) {
+  fruitState.mode = mode;
+  document.querySelector("#fruit-mode-explore").classList.toggle("is-active", mode === "explore");
+  document.querySelector("#fruit-mode-find").classList.toggle("is-active", mode === "find");
+  fruitGrid.hidden = mode !== "explore";
+  stallWrap.hidden = mode !== "find";
+  if (mode === "explore") {
+    renderFruitGrid();
+    speak("點一點水果，認識它們！", fruitPrompt);
+  } else {
+    fruitState.queue = shuffle(FRUITS);
+    fruitState.foundCount = 0;
+    nextStallRound();
+  }
+  window.scrollTo({ top: 0 });
+}
+
+function renderFruitGrid() {
+  fruitGrid.replaceChildren(...FRUITS.map((fruit) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "animal-card fruit-card";
+    btn.dataset.fruit = fruit.id;
+    btn.setAttribute("aria-label", fruit.name);
+    const img = document.createElement("img");
+    img.src = window.HappyKidsAssets?.["fruit-" + fruit.id] || "";
+    img.alt = fruit.name + "水彩插畫";
+    const label = document.createElement("span");
+    label.className = "animal-name";
+    label.textContent = fruit.name;
+    btn.append(img, label);
+    if (fruitState.visited.has(fruit.id)) {
+      const badge = document.createElement("span");
+      badge.className = "visited-badge";
+      badge.textContent = "⭐";
+      btn.append(badge);
+    }
+    btn.addEventListener("click", () => {
+      btn.classList.remove("bouncing"); void btn.offsetWidth; btn.classList.add("bouncing");
+      fruitState.visited.add(fruit.id);
+      if (!btn.querySelector(".visited-badge")) {
+        const badge = document.createElement("span");
+        badge.className = "visited-badge";
+        badge.textContent = "⭐";
+        btn.append(badge);
+      }
+      if (fruitState.visited.size === FRUITS.length && !fruitState.exploreAwarded) {
+        fruitState.exploreAwarded = true;
+        window.HappyKids.addStars(1);
+        celebrateStar();
+        speak(fruit.color + "的" + fruit.name + "！哇，你認識全部的水果了，得到一顆星星！", fruitPrompt);
+      } else {
+        speak(fruit.color + "的" + fruit.name + "！", fruitPrompt);
+      }
+    });
+    return btn;
+  }));
+}
+
+function buildStall() {
+  const scene = document.querySelector("#stall-scene");
+  scene.querySelectorAll(".stall-hotspot").forEach((el) => el.remove());
+  for (const spot of STALL_SPOTS) {
+    const fruit = FRUITS.find((f) => f.id === spot.id);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "stall-hotspot";
+    btn.dataset.fruit = spot.id;
+    btn.setAttribute("aria-label", fruit.name);
+    btn.style.left = spot.left + "%";
+    btn.style.top = spot.top + "%";
+    btn.style.width = spot.width + "%";
+    btn.style.height = spot.height + "%";
+    btn.addEventListener("click", () => onStallTap(fruit, btn));
+    scene.append(btn);
+  }
+}
+
+function nextStallRound() {
+  if (!fruitState.queue.length) fruitState.queue = shuffle(FRUITS);
+  fruitState.target = fruitState.queue.pop();
+  fruitState.lock = false;
+  buildStall();
+  speak(fruitState.target.name + "在哪裡？點一點找找看！", fruitPrompt);
+}
+
+function onStallTap(fruit, btn) {
+  if (fruitState.lock) return;
+  if (fruit.id === fruitState.target.id) {
+    fruitState.lock = true;
+    btn.classList.add("is-found");
+    fruitState.foundCount += 1;
+    celebrateStar();
+    if (fruitState.foundCount % 3 === 0) {
+      window.HappyKids.addStars(1);
+      speak("找到了！這是" + fruit.name + "！得到一顆星星！", fruitPrompt);
+    } else {
+      speak("找到了！這是" + fruit.name + "！", fruitPrompt);
+    }
+    setTimeout(() => { if (fruitState.mode === "find" && !fruitView.hidden) nextStallRound(); }, 2400);
+  } else {
+    btn.classList.remove("shaking"); void btn.offsetWidth; btn.classList.add("shaking");
+    speak("這是" + fruit.name + "喔，" + fruitState.target.name + "在哪裡呢？", fruitPrompt);
+  }
+}
+
+document.querySelector("#fruit-back").addEventListener("click", () => {
+  stopSound();
+  try { window.speechSynthesis?.cancel(); } catch {}
+  fruitView.hidden = true;
+  homeView.hidden = false;
+  window.scrollTo({ top: 0 });
+});
+document.querySelector("#fruit-repeat").addEventListener("click", () => {
+  if (lastSpoken) speak(lastSpoken, fruitPrompt);
+});
+document.querySelector("#fruit-mode-explore").addEventListener("click", () => setFruitMode("explore"));
+document.querySelector("#fruit-mode-find").addEventListener("click", () => setFruitMode("find"));
